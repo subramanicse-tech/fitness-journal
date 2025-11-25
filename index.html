@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitTrack - Health & Fitness Journal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>FitTrack <span id="dark-mode-toggle">🌙</span></h1>
+    <nav>
+      <a href="#dashboard" class="active">Dashboard</a>
+      <a href="#log">Log Activity</a>
+      <a href="#goals">Goals</a>
+      <a href="#history">History</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Dashboard -->
+    <section id="dashboard" class="page active">
+      <h2>Dashboard</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Current Weight</h3>
+          <p id="current-weight">-- kg</p>
+        </div>
+        <div class="card">
+          <h3>Workouts This Week</h3>
+          <p id="weekly-workouts">0</p>
+        </div>
+        <div class="card">
+          <h3>Goal Progress</h3>
+          <p id="goal-progress">0%</p>
+        </div>
+      </div>
+      <canvas id="progressChart"></canvas>
+    </section>
+
+    <!-- Log Activity -->
+    <section id="log" class="page">
+      <h2>Log Today's Activity</h2>
+      <form id="logForm">
+        <label>Date: <input type="date" id="logDate" required /></label>
+        <label>Weight (kg): <input type="number" step="0.1" id="weight" /></label>
+        <label>Workout Type:
+          <select id="workoutType">
+            <option value="">-- None --</option>
+            <option>Gym</option>
+            <option>Running</option>
+            <option>Yoga</option>
+            <option>Swimming</option>
+            <option>Cycling</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Duration (min): <input type="number" id="duration" /></label>
+        <label>Steps: <input type="number" id="steps" /></label>
+        <label>Water (L): <input type="number" step="0.1" id="water" /></label>
+        <label>Sleep (hours): <input type="number" step="0.5" id="sleep" /></label>
+        <label>Notes: <textarea id="notes"></textarea></label>
+        <button type="submit">Save Entry</button>
+      </form>
+    </section>
+
+    <!-- Goals -->
+    <section id="goals" class="page">
+      <h2>Set Your Goals</h2>
+      <form id="goalsForm">
+        <label>Target Weight (kg): <input type="number" step="0.1" id="targetWeight" /></label>
+        <label>Workouts per Week: <input type="number" id="weeklyGoal" /></label>
+        <label>Daily Steps Goal: <input type="number" id="stepsGoal" /></label>
+        <button type="submit">Save Goals</button>
+      </form>
+      <div id="currentGoals"></div>
+    </section>
+
+    <!-- History -->
+    <section id="history" class="page">
+      <h2>Activity History</h2>
+      <div id="historyList"></div>
+    </section>
+  </main>
+
+  <script src="chart-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
